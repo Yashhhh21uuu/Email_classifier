@@ -1,0 +1,16 @@
+// In your Mailtrim frontend
+function renderEmail(email) {
+    return `
+        <div class="email">
+            <h3>${email.subject}</h3>
+            <p>From: ${email.sender}</p>
+            <p>${email.body_preview}</p>
+            <div class="actions">
+                ${email.show_unsubscribe_button ? 
+                    `<button onclick="unsubscribe('${email.sender}')">Unsubscribe</button>` : 
+                    ''}
+                <button onclick="block('${email.sender}')">Block</button>
+            </div>
+        </div>
+    `;
+}
